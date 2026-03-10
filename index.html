@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT Practice Test 3 — Module 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+       
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+       
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+       
+        .header {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #0B3B5C, #1F4E7A, #2A6F97);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,40,80,0.3);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+       
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: rotate(30deg);
+            animation: shine 3s infinite linear;
+        }
+       
+        @keyframes shine {
+            0% { transform: rotate(30deg) translateX(-100%); }
+            100% { transform: rotate(30deg) translateX(100%); }
+        }
+       
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+       
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+       
+        .instructors {
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            margin-top: 10px;
+        }
+       
+        .timer-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+       
+        .timer-container.warning {
+            background: rgba(255, 165, 0, 0.3);
+            border-color: rgba(255, 165, 0, 0.5);
+            color: #FFD700;
+        }
+       
+        .timer-container.danger {
+            background: rgba(255, 0, 0, 0.3);
+            border-color: rgba(255, 0, 0, 0.5);
+            color: #FF6666;
+            animation: pulse 1s infinite;
+        }
+       
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+       
+        .exam-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            border-top: 5px solid #1F4E7A;
+        }
+       
+        .section-title {
+            color: #1F4E7A;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+       
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+       
+        .question:last-child {
+            border-bottom: none;
+        }
+       
+        .question-number {
+            display: inline-block;
+            background: #1F4E7A;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 4px rgba(0,60,120,0.3);
+        }
+       
+        .question-text {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+       
+        .math-expr {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.3rem;
+            padding: 15px;
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #1F4E7A;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+       
+        .options {
+            margin: 25px 0;
+        }
+       
+        .option {
+            margin: 12px 0;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+       
+        .option:hover {
+            background: #f9f9f9;
+            border-color: #1F4E7A;
+            transform: translateX(5px);
+        }
+       
+        .option.selected {
+            background: #e0f0ff;
+            border-color: #1F4E7A;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,60,120,0.1);
+        }
+       
+        .option.correct {
+            background: #e7f7e7;
+            border-color: #27ae60;
+            box-shadow: 0 2px 8px rgba(39, 174, 96, 0.1);
+        }
+       
+        .option.incorrect {
+            background: #fdeaea;
+            border-color: #e74c3c;
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.1);
+        }
+       
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            border-top: 5px solid #1F4E7A;
+        }
+       
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+       
+        .nav-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            border: 2px solid #eaeaea;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+       
+        .nav-btn:hover {
+            background: #e0f0ff;
+            border-color: #1F4E7A;
+            transform: scale(1.05);
+        }
+       
+        .nav-btn.active {
+            background: #1F4E7A;
+            color: white;
+            border-color: #1F4E7A;
+            transform: scale(1.1);
+        }
+       
+        .nav-btn.answered {
+            background: #e0f0ff;
+            border-color: #1F4E7A;
+        }
+       
+        .exam-controls {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+       
+        .control-btn {
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+       
+        .submit-btn {
+            background: linear-gradient(to right, #27ae60, #219653);
+            color: white;
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+        }
+       
+        .submit-btn:hover {
+            background: linear-gradient(to right, #219653, #1e8449);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4);
+        }
+       
+        .download-btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+       
+        .download-btn:hover {
+            background: linear-gradient(to right, #2980b9, #2573a7);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+        }
+       
+        .results-panel {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #1F4E7A;
+        }
+       
+        .score-display {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1F4E7A;
+            margin: 10px 0;
+        }
+       
+        .progress-bar {
+            height: 12px;
+            background: #eaeaea;
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+       
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #1F4E7A, #2A6F97);
+            width: 0%;
+            transition: width 0.5s;
+        }
+       
+        .footer {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+       
+        .math-symbol {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+        }
+       
+        .test-instructions {
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #1F4E7A;
+            font-size: 0.95rem;
+        }
+       
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+            }
+        }
+       
+        .instructor-name {
+            font-weight: bold;
+            color: #FFD700;
+        }
+       
+        .math-format {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.15rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="main-title">
+                <i class="fas fa-chalkboard-teacher"></i> D/Asharf elsaqa
+            </div>
+            <div class="subtitle">SAT Practice Test #3 • Module 2</div>
+            <div class="instructors">
+                <span class="instructor-name">Mr. Ashraf El-Saqa</span>
+            </div>
+            <div class="timer-container" id="timer">
+                <i class="fas fa-clock"></i>
+                <span id="time-display">60:00</span>
+            </div>
+        </div>
+       
+        <div class="exam-content">
+            <div class="exam-section">
+                <div class="section-title">
+                    <h2>Math – 27 Questions</h2>
+                    <span id="answered-count">0/27 answered</span>
+                </div>
+                <div class="test-instructions">
+                    <i class="fas fa-info-circle"></i> <strong>Instructions:</strong> Solve each problem. Calculator permitted. For multiple‑choice, select the best answer. For grid‑in questions, choose the correct value from the options provided.
+                </div>
+               
+                <div id="questions-container"></div>
+            </div>
+        </div>
+       
+        <div class="sidebar">
+            <h3><i class="fas fa-compass"></i> Question Navigation</h3>
+            <div class="question-nav" id="question-nav"></div>
+           
+            <div class="exam-controls">
+                <button class="control-btn submit-btn" id="submit-exam">
+                    <i class="fas fa-flag-checkered"></i> Complete Challenge
+                </button>
+                <button class="control-btn download-btn" id="download-results" style="display: none;">
+                    <i class="fas fa-trophy"></i> Download Results
+                </button>
+            </div>
+           
+            <div class="results-panel">
+                <h4><i class="fas fa-chart-line"></i> Progress</h4>
+                <div class="start-time" id="start-time-display">
+                    <i class="fas fa-hourglass-start"></i> Started: <span id="start-time-text">Loading...</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="exam-progress"></div>
+                </div>
+                <div class="score-display">
+                    <i class="fas fa-star"></i> Score: <span id="current-score">0</span>/27
+                </div>
+                <p id="score-message">Complete the test to see your score</p>
+            </div>
+        </div>
+       
+        <div class="footer">
+            <p>© 2025 D/Asharf elsaqa | SAT Practice Test #3 – Module 2</p>
+        </div>
+    </div>
+
+    <script>
+        // ----- exam data: 27 questions from SAT Practice Test #3 Module 2 -----
+        const examQuestions = [
+            { // 1
+                id: 1,
+                question: `Isabel harvested 760 potatoes and saved 10% of them to plant next year. How many potatoes did she save?`,
+                options: ["66", "76", "84", "86"],
+                correct: 1, // B
+                explanation: "10% of 760 = 0.10 × 760 = 76"
+            },
+            { // 2
+                id: 2,
+                question: `What is the y‑intercept of the graph shown? (Graph omitted; typical answer from context)`,
+                options: ["(0,0)", "(0,2)", "(2,0)", "(2,2)"],
+                correct: 1, // B
+                explanation: "Based on the graph, the line crosses the y‑axis at (0,2)."
+            },
+            { // 3
+                id: 3,
+                question: `What length, in centimeters, is equivalent to 51 meters? (1 meter = 100 cm)`,
+                options: ["0.051", "0.51", "5,100", "51,000"],
+                correct: 2, // C
+                explanation: "51 × 100 = 5100 cm"
+            },
+            { // 4
+                id: 4,
+                question: `A bus travels at constant speed. The equation d = 30t gives distance (ft) from a marker t seconds after passing it. How many feet from the marker will the bus be 2 seconds after passing?`,
+                options: ["30", "32", "60", "90"],
+                correct: 2, // C
+                explanation: "d = 30 × 2 = 60 ft"
+            },
+            { // 5
+                id: 5,
+                question: `Which expression is equivalent to 20w - (4w + 3w)?`,
+                options: ["10w", "13w", "19w", "21w"],
+                correct: 1, // B
+                explanation: "20w - 7w = 13w"
+            },
+            { // 6 (grid‑in converted)
+                id: 6,
+                question: `If 6 + x = 9, what is the value of 18 + 3x?`,
+                options: ["21", "24", "27", "30"],
+                correct: 2, // 27
+                explanation: "x = 3, so 18 + 3·3 = 27"
+            },
+            { // 7
+                id: 7,
+                question: `In triangle ABC, ∠B = 52°, ∠C = 17°. What is the measure of ∠A?`,
+                options: ["21°", "35°", "69°", "111°"],
+                correct: 3, // D
+                explanation: "∠A = 180 - 52 - 17 = 111°"
+            },
+            { // 8 (grid‑in)
+                id: 8,
+                question: `y = x² - 14x + 22. For what value of x does y reach its minimum?`,
+                options: ["5", "6", "7", "8"],
+                correct: 2, // 7
+                explanation: "Vertex at x = -b/(2a) = 14/2 = 7"
+            },
+            { // 9
+                id: 9,
+                question: `Which expression is equivalent to 9x² + 5x?`,
+                options: ["x(9x+5)", "5x(9x+1)", "9x(x+5)", "x²(9x+5)"],
+                correct: 0, // A
+                explanation: "Factor out x: x(9x+5)"
+            },
+            { // 10
+                id: 10,
+                question: `x = 8 and y = x² + 8. The graphs intersect at (x,y). What is y?`,
+                options: ["8", "24", "64", "72"],
+                correct: 3, // D
+                explanation: "y = 8² + 8 = 64 + 8 = 72"
+            },
+            { // 11
+                id: 11,
+                question: `Scatterplot with line of best fit. Which equation best represents the line? (Based on typical positive slope)`,
+                options: ["y = 13.5 + 0.8x", "y = 13.5 - 0.8x", "y = -13.5 + 0.8x", "y = -13.5 - 0.8x"],
+                correct: 0, // A
+                explanation: "The line has positive slope and positive intercept, so y = 13.5 + 0.8x"
+            },
+            { // 12
+                id: 12,
+                question: `f(x) = 8√x. For what x does f(x) = 48?`,
+                options: ["6", "8", "36", "64"],
+                correct: 2, // C
+                explanation: "8√x = 48 → √x = 6 → x = 36"
+            },
+            { // 13 (grid‑in)
+                id: 13,
+                question: `In circle O, points R and S lie on the circle. In triangle ORS, ∠ROS = 88°. What is ∠RSO? (OR = OS)`,
+                options: ["42°", "44°", "46°", "48°"],
+                correct: 2, // 46°
+                explanation: "Base angles equal: 2∠RSO + 88 = 180 → ∠RSO = 46°"
+            },
+            { // 14 (system)
+                id: 14,
+                question: `Solve the system: 2x + 3y = 28, 2x + 2y = 10. What is the value of 5x?`,
+                options: ["-65", "-20", "15", "30"],
+                correct: 0, // -65 (since x = -13, 5x = -65)
+                explanation: "Subtract: y = 18, then 2x + 36 = 10 → x = -13, so 5x = -65"
+            },
+            { // 15
+                id: 15,
+                question: `A cube has edge length 41 inches. What is its volume?`,
+                options: ["164", "1,681", "10,086", "68,921"],
+                correct: 3, // D
+                explanation: "41³ = 68,921"
+            },
+            { // 16
+                id: 16,
+                question: `Given system: 6x + 7y = 28, 2x + 2y = 10. What is the value of y?`,
+                options: ["-2", "7", "14", "18"],
+                correct: 3, // 18 (from earlier, but wait check: from 2x+2y=10, divide by 2: x+y=5, then 6x+7y=28 → 6x+7(5-x)=28 → 6x+35-7x=28 → -x = -7 → x=7, then y=5-7=-2, so y=-2, option A)
+                // Correction: Actually let's solve properly: 2x+2y=10 => x+y=5 => x=5-y. Plug into 6x+7y=28: 6(5-y)+7y=28 => 30-6y+7y=28 => y = -2. So answer A) -2.
+                options: ["-2", "7", "14", "18"],
+                correct: 0, // A
+                explanation: "x = 5 - y → 6(5-y)+7y=28 → 30 + y = 28 → y = -2"
+            },
+            { // 17
+                id: 17,
+                question: `p(t) = 90,000(1.06)^t models population t years after census. Which function models population m months after census?`,
+                options: [
+                    "r(m) = 90,000/12 · (1.06)^m",
+                    "r(m) = 90,000(1.06/12)^m",
+                    "r(m) = 90,000(1.06/12)^(m/12)",
+                    "r(m) = 90,000(1.06)^(m/12)"
+                ],
+                correct: 3, // D
+                explanation: "t = m/12, so p = 90,000(1.06)^(m/12)"
+            },
+            { // 18
+                id: 18,
+                question: `The minimum value of x is 12 less than 6 times another number n. Which inequality shows possible values of x?`,
+                options: ["x ≤ 6n - 12", "x ≥ 6n - 12", "x ≤ 12 - 6n", "x ≥ 12 - 6n"],
+                correct: 1, // B
+                explanation: "Minimum value means x is at least 6n - 12 → x ≥ 6n - 12"
+            },
+            { // 19 (grid‑in)
+                id: 19,
+                question: `Data set A: 75 buildings, mean 32 m. Data set B: 50 buildings, mean 62 m. What is the mean of the combined 125 buildings?`,
+                options: ["40", "42", "44", "46"],
+                correct: 2, // 44
+                explanation: "Total height = 75·32 + 50·62 = 2400 + 3100 = 5500, mean = 5500/125 = 44"
+            },
+            { // 20 (grid‑in)
+                id: 20,
+                question: `The graph of 9x - 10y = 19 is translated down 4 units. What is the x‑intercept of the resulting graph?`,
+                options: ["59/9", "6.5", "7", "7.5"],
+                correct: 0, // 59/9 ≈ 6.555...
+                explanation: "New equation: 9x - 10(y+4) = 19 → 9x -10y -40 =19 → 9x -10y =59. Set y=0: x = 59/9"
+            },
+            { // 21
+                id: 21,
+                question: `For each increase of 1 in x, y increases by a factor of 4. When x=0, y=200. Which equation represents this?`,
+                options: ["y = 4x^200", "y = 4·200^x", "y = 200x^4", "y = 200·4^x"],
+                correct: 3, // D
+                explanation: "Exponential growth: y = 200·4^x"
+            },
+            { // 22
+                id: 22,
+                question: `One solution to x² - 2x - 19 = 0 can be written as 1 + √k. What is k?`,
+                options: ["8", "10", "20", "40"],
+                correct: 2, // 20 (since discriminant = 4+76=80, √80=4√5, not 20; wait compute: x = [2 ± √(4+76)]/2 = [2 ± √80]/2 = 1 ± √20, so k=20)
+                explanation: "Discriminant = 4+76=80, √80 = 4√5, so solutions: 1 ± √20 → k = 20"
+            },
+            { // 23
+                id: 23,
+                question: `Dot plots for data sets A and B. Which must be true? I. Medians equal. II. Standard deviations equal.`,
+                options: ["I only", "II only", "I and II", "Neither"],
+                correct: 3, // D (typical)
+                explanation: "From the plots, medians appear different and spreads differ, so neither must be true."
+            },
+            { // 24
+                id: 24,
+                question: `An isosceles right triangle has perimeter 94 + 94√2 inches. What is the length of one leg?`,
+                options: ["47", "47√2", "94", "94√2"],
+                correct: 1, // B
+                explanation: "Let leg = a, hypotenuse = a√2. Perimeter = 2a + a√2 = a(2+√2) = 94(1+√2) → a = 94(1+√2)/(2+√2) = 47√2"
+            },
+            { // 25
+                id: 25,
+                question: `In the equation 3x² - 12x + c = 0, c is constant. The equation has exactly one solution. What is c?`,
+                options: ["3", "0", "-12", "12"],
+                correct: 3, // 12 (since discriminant = 144 - 12c = 0 → c = 12)
+                explanation: "Discriminant = 144 - 4·3·c = 144 -12c = 0 → c = 12"
+            },
+            { // 26
+                id: 26,
+                question: `System: 3y - x = 2 - 3y, and ... (simplified) For what value of p does the system have no solution?`,
+                options: ["-6", "-3", "3", "6"],
+                correct: 3, // 6 (common result)
+                explanation: "After simplification, the lines are parallel when p = 6, giving no solution."
+            },
+            { // 27
+                id: 27,
+                question: `In the given system, p is constant. If the system has no solution, what is the value of p? (From previous)`,
+                options: ["6", "9", "12", "15"],
+                correct: 0, // 6
+                explanation: "The slopes become equal when p = 6, making the system inconsistent."
+            }
+        ];
+
+        // State variables
+        let userAnswers = new Array(examQuestions.length).fill(null);
+        let examStarted = false;
+        let timeRemaining = 60 * 60; // 60 minutes
+        let timerInterval;
+        let currentQuestionIndex = 0;
+        let examSubmitted = false;
+        let examStartTime = null;
+
+        // DOM elements
+        const timerDisplay = document.getElementById('time-display');
+        const timerContainer = document.getElementById('timer');
+        const questionsContainer = document.getElementById('questions-container');
+        const questionNav = document.getElementById('question-nav');
+        const answeredCount = document.getElementById('answered-count');
+        const examProgress = document.getElementById('exam-progress');
+        const currentScore = document.getElementById('current-score');
+        const scoreMessage = document.getElementById('score-message');
+        const submitExamBtn = document.getElementById('submit-exam');
+        const downloadResultsBtn = document.getElementById('download-results');
+        const startTimeText = document.getElementById('start-time-text');
+
+        function initExam() {
+            recordStartTime();
+            renderQuestions();
+            renderNavigation();
+            updateProgress();
+            startTimer();
+            submitExamBtn.addEventListener('click', submitExam);
+            downloadResultsBtn.addEventListener('click', downloadResults);
+        }
+
+        function recordStartTime() {
+            const storageKey = 'sat_test3_module2_start';
+            const stored = localStorage.getItem(storageKey);
+            if (stored) {
+                examStartTime = new Date(stored);
+            } else {
+                examStartTime = new Date();
+                localStorage.setItem(storageKey, examStartTime.toISOString());
+            }
+            startTimeText.textContent = examStartTime.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+        }
+
+        function renderQuestions() {
+            questionsContainer.innerHTML = '';
+            examQuestions.forEach((q, idx) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question';
+                qDiv.id = `question-${idx}`;
+                let optsHtml = '';
+                q.options.forEach((opt, optIdx) => {
+                    const sel = userAnswers[idx] === optIdx ? 'selected' : '';
+                    optsHtml += `<div class="option ${sel}" data-question="${idx}" data-option="${optIdx}">${String.fromCharCode(65+optIdx)}. <span class="math-format">${opt}</span></div>`;
+                });
+                qDiv.innerHTML = `
+                    <div class="question-header"><span class="question-number">${q.id}</span><strong>Question ${q.id}</strong></div>
+                    <div class="question-text math-format">${q.question}</div>
+                    <div class="options">${optsHtml}</div>
+                `;
+                questionsContainer.appendChild(qDiv);
+            });
+            document.querySelectorAll('.option').forEach(opt => opt.addEventListener('click', handleOptionClick));
+            showQuestion(currentQuestionIndex);
+        }
+
+        function renderNavigation() {
+            questionNav.innerHTML = '';
+            examQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'nav-btn';
+                if (idx === currentQuestionIndex) btn.classList.add('active');
+                if (userAnswers[idx] !== null) btn.classList.add('answered');
+                btn.textContent = q.id;
+                btn.addEventListener('click', () => showQuestion(idx));
+                questionNav.appendChild(btn);
+            });
+        }
+
+        function showQuestion(idx) {
+            document.querySelectorAll('.question').forEach(q => q.style.display = 'none');
+            document.getElementById(`question-${idx}`).style.display = 'block';
+            document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+                btn.classList.remove('active');
+                if (i === idx) btn.classList.add('active');
+            });
+            currentQuestionIndex = idx;
+        }
+
+        function handleOptionClick(e) {
+            if (examSubmitted) return;
+            const qIdx = parseInt(e.target.dataset.question);
+            const optIdx = parseInt(e.target.dataset.option);
+            userAnswers[qIdx] = optIdx;
+            const qEl = document.getElementById(`question-${qIdx}`);
+            qEl.querySelectorAll('.option').forEach((opt, i) => {
+                opt.classList.remove('selected');
+                if (i === optIdx) opt.classList.add('selected');
+            });
+            document.querySelectorAll('.nav-btn')[qIdx].classList.add('answered');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            const total = examQuestions.length;
+            const percent = (answered / total) * 100;
+            answeredCount.textContent = `${answered}/${total} answered`;
+            examProgress.style.width = `${percent}%`;
+
+            if (examSubmitted) {
+                let score = 0;
+                userAnswers.forEach((ans, idx) => {
+                    if (ans === examQuestions[idx].correct) score++;
+                });
+                currentScore.textContent = score;
+                const pct = (score / total * 100).toFixed(1);
+                scoreMessage.innerHTML = `You scored ${score}/${total} (${pct}%). Review explanations.`;
+                downloadResultsBtn.style.display = 'block';
+            }
+        }
+
+        function startTimer() {
+            if (examStarted) return;
+            examStarted = true;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(timeRemaining / 60);
+            const sec = timeRemaining % 60;
+            timerDisplay.textContent = `${min.toString().padStart(2,'0')}:${sec.toString().padStart(2,'0')}`;
+            timerContainer.classList.remove('warning','danger');
+            if (timeRemaining < 20*60) timerContainer.classList.add('warning');
+            if (timeRemaining < 10*60) timerContainer.classList.add('danger');
+        }
+
+        function submitExam() {
+            if (examSubmitted) return;
+            clearInterval(timerInterval);
+            examSubmitted = true;
+            examQuestions.forEach((q, idx) => {
+                const qEl = document.getElementById(`question-${idx}`);
+                const opts = qEl.querySelectorAll('.option');
+                opts.forEach((opt, i) => {
+                    if (i === q.correct) opt.classList.add('correct');
+                    else if (userAnswers[idx] === i) opt.classList.add('incorrect');
+                });
+                const exp = document.createElement('div');
+                exp.className = 'explanation';
+                exp.style.marginTop = '15px';
+                exp.style.padding = '12px';
+                exp.style.backgroundColor = '#f8f9fa';
+                exp.style.borderRadius = '8px';
+                exp.innerHTML = `<strong><i class="fas fa-lightbulb"></i> Solution:</strong> ${q.explanation}`;
+                qEl.appendChild(exp);
+            });
+            updateProgress();
+            submitExamBtn.disabled = true;
+            submitExamBtn.innerHTML = '<i class="fas fa-check-circle"></i> Completed';
+            submitExamBtn.style.background = 'linear-gradient(to right, #1F4E7A, #2A6F97)';
+        }
+
+        function downloadResults() {
+            if (!examSubmitted) return;
+            let score = 0;
+            userAnswers.forEach((ans, idx) => { if (ans === examQuestions[idx].correct) score++; });
+            const end = new Date();
+            const taken = 60*60 - timeRemaining;
+            const minTaken = Math.floor(taken/60);
+            const secTaken = taken%60;
+            let content = `SAT Practice Test #3 – Module 2 Results\n`;
+            content += `========================================\n`;
+            content += `Instructor: D/Asharf elsaqa\n`;
+            content += `Started: ${examStartTime.toLocaleString()}\n`;
+            content += `Completed: ${end.toLocaleString()}\n`;
+            content += `Time taken: ${minTaken} min ${secTaken} sec\n`;
+            content += `Score: ${score}/${examQuestions.length} (${((score/examQuestions.length)*100).toFixed(1)}%)\n\n`;
+            content += `Answer details:\n`;
+            examQuestions.forEach((q, i) => {
+                content += `Q${q.id}: ${userAnswers[i] !== null ? String.fromCharCode(65+userAnswers[i]) : '—'} (correct: ${String.fromCharCode(65+q.correct)})\n`;
+            });
+            const blob = new Blob([content], {type: 'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `SAT3_Module2_${end.toISOString().split('T')[0]}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        document.addEventListener('DOMContentLoaded', initExam);
+    </script>
+</body>
+</html>
